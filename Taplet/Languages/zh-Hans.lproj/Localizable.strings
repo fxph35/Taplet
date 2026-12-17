@@ -1,0 +1,46 @@
+"action.app" = "应用";
+"action.run" = "试运行";
+"action.shortcut" = "快捷键";
+"action.url" = "URL Scheme";
+
+"binding.clear" = "清除绑定";
+"binding.doubleTap" = "双击 %@";
+"binding.left" = "左 %@";
+"binding.right" = "右 %@";
+"binding.separate" = "分开设置";
+"binding.shared" = "左右共用";
+
+"guide.close" = "关闭";
+"guide.drag" = "向上拖动";
+"guide.instructions" = "如果 Taplet 已开启但未生效，请先移除旧条目，再将下方应用拖入列表并开启。";
+
+"language.name" = "简体中文";
+
+"login.approval" = "请在系统设置中允许登录项";
+
+"permission.granted" = "已授权";
+"permission.guide" = "打开系统设置";
+"permission.missing" = "尚未授予辅助功能权限";
+"permission.recovery" = "当前版本未获得辅助功能访问权限。如果开关已打开，请移除旧的 Taplet 条目，再添加当前应用。";
+"permission.retry" = "重新检测";
+"permission.title" = "辅助功能";
+
+"settings.back" = "返回按键";
+"settings.hide" = "隐藏菜单栏图标";
+"settings.interval" = "双击间隔";
+"settings.language" = "语言";
+"settings.launch" = "登录时自动启动";
+"settings.milliseconds" = "%@ ms";
+"settings.quit" = "退出 Taplet";
+"settings.reopen" = "隐藏后，重新打开 Taplet 即可进入设置。";
+"settings.title" = "设置";
+
+"shortcut.record" = "按下组合键";
+
+"status.enabled" = "已开启";
+"status.disabled" = "已关闭";
+
+"url.invalid" = "地址无效";
+"url.missingApp" = "找不到对应应用";
+"url.openError" = "无法打开地址，请检查链接和应用。";
+"url.updates" = "%@ · 更新";

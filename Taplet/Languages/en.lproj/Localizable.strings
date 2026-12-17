@@ -1,0 +1,46 @@
+"action.app" = "App";
+"action.run" = "Run action";
+"action.shortcut" = "Shortcut";
+"action.url" = "URL Scheme";
+
+"binding.clear" = "Clear binding";
+"binding.doubleTap" = "Double-tap %@";
+"binding.left" = "L %@";
+"binding.right" = "R %@";
+"binding.separate" = "Separate";
+"binding.shared" = "Shared";
+
+"guide.close" = "Close";
+"guide.drag" = "Drag up";
+"guide.instructions" = "If Taplet is already on but unavailable, remove its old entry first. Drag the app below into the list and turn it on.";
+
+"language.name" = "English";
+
+"login.approval" = "Allow Taplet in Login Items";
+
+"permission.granted" = "Granted";
+"permission.guide" = "Open System Settings";
+"permission.missing" = "Accessibility access needed";
+"permission.recovery" = "This version lacks Accessibility access. If Taplet is already on, remove its old entry and add this copy again.";
+"permission.retry" = "Check again";
+"permission.title" = "Accessibility";
+
+"settings.back" = "Back to keys";
+"settings.hide" = "Hide menu bar icon";
+"settings.interval" = "Double-tap interval";
+"settings.language" = "Language";
+"settings.launch" = "Launch at login";
+"settings.milliseconds" = "%@ ms";
+"settings.quit" = "Quit Taplet";
+"settings.reopen" = "Reopen Taplet to access settings when the icon is hidden.";
+"settings.title" = "Settings";
+
+"shortcut.record" = "Press shortcut";
+
+"status.enabled" = "Enabled";
+"status.disabled" = "Disabled";
+
+"url.invalid" = "Invalid URL";
+"url.missingApp" = "No matching app";
+"url.openError" = "Check the URL and its application.";
+"url.updates" = "%@ · Updates";

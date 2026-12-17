@@ -1,0 +1,67 @@
+name: Bug report
+description: Report missed double-taps, accidental triggers, or unexpected behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please redact private file paths and URL tokens before attaching screenshots."
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected instead.
+    validations:
+      required: true
+
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: e.g. macOS 15.3 (Apple Silicon)
+    validations:
+      required: true
+
+  - type: input
+    id: keyboard
+    attributes:
+      label: Keyboard model
+      placeholder: e.g. MacBook Pro built-in / Magic Keyboard / HHKB
+    validations:
+      required: false
+
+  - type: dropdown
+    id: key
+    attributes:
+      label: Modifier key & side
+      options:
+        - Left ⌘ Command
+        - Right ⌘ Command
+        - Left ⌥ Option
+        - Right ⌥ Option
+        - ⌃ Control
+        - Left ⇧ Shift
+        - Right ⇧ Shift
+        - Not key-specific
+    validations:
+      required: true
+
+  - type: input
+    id: interval
+    attributes:
+      label: Double-tap interval setting
+      placeholder: e.g. 325 ms
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / key sequence
+      placeholder: |
+        1. Bind Left ⌘ to ...
+        2. Press ...
+        3. Observe ...
+    validations:
+      required: true

@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version string for manual DMG build (e.g. 1.0.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-dmg:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: bash Tests/run.sh
+
+      - name: Determine version
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          elif [[ -n "${{ inputs.version }}" ]]; then
+            version="${{ inputs.version }}"
+          else
+            version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Taplet/Info.plist)"
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "dmg=Taplet-${version}.dmg" >> "$GITHUB_OUTPUT"
+
+      - name: Build Universal DMG
+        run: |
+          bash dmg.sh --universal --version="${{ steps.meta.outputs.version }}" "${{ steps.meta.outputs.dmg }}" | tee SHA256SUMS.txt
+          file Taplet.app/Contents/MacOS/Taplet
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Taplet-${{ steps.meta.outputs.version }}
+          path: |
+            ${{ steps.meta.outputs.dmg }}
+            SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(cat <<'EOF'
+          ## Installation
+
+          1. Download `Taplet-${{ steps.meta.outputs.version }}.dmg` (Universal: Apple Silicon & Intel, macOS 13+).
+          2. Open the DMG and drag **Taplet.app** into **Applications**.
+          3. Because this release is ad-hoc signed (not notarized with an Apple Developer ID), if macOS warns that Taplet is damaged or unverified, run:
+
+          ```sh
+          xattr -cr /Applications/Taplet.app
+          ```
+          EOF
+          )
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "${{ steps.meta.outputs.dmg }}" SHA256SUMS.txt --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "${{ steps.meta.outputs.dmg }}" SHA256SUMS.txt \
+              --title "Taplet ${GITHUB_REF_NAME}" \
+              --notes "$notes" \
+              --generate-notes
+          fi

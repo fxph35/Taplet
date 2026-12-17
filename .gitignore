@@ -1,0 +1,8 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+/Taplet.app/
+/*.dmg
+/SHA256SUMS.txt
+/Design/
