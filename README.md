@@ -37,18 +37,19 @@ Requires macOS 13 or later (Universal: Apple Silicon & Intel).
 ### Homebrew (Recommended)
 
 ```sh
-brew install --cask fxph35/tap/taplet
+brew tap fxph35/taplet https://github.com/fxph35/Taplet
+brew install --cask fxph35/taplet/taplet
 ```
+
+Clears the macOS quarantine attribute automatically. To upgrade later, run `brew upgrade --cask taplet`.
 
 ### Direct Download
 
-Download the latest `.dmg` from [Releases](https://github.com/fxph35/Taplet/releases), open it, and drag **Taplet.app** into **Applications**.
+Download the latest `.dmg` from [Releases](https://github.com/fxph35/Taplet/releases), open it, and drag **Taplet.app** into **Applications**. Because browser-downloaded builds are ad-hoc signed rather than notarized with an Apple Developer ID, run this command if macOS warns that Taplet is damaged or unverified:
 
-> **Note:** Prebuilt releases are ad-hoc signed rather than notarized with an Apple Developer ID. If macOS warns that Taplet is damaged or unverified on first launch, run:
->
-> ```sh
-> xattr -cr /Applications/Taplet.app
-> ```
+```sh
+xattr -cr /Applications/Taplet.app
+```
 
 ## Build from source
 

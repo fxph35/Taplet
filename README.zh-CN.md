@@ -37,18 +37,19 @@ Control 只设一个动作。Command、Option 和 Shift 都分开设置时，最
 ### 使用 Homebrew（推荐）
 
 ```sh
-brew install --cask fxph35/tap/taplet
+brew tap fxph35/taplet https://github.com/fxph35/Taplet
+brew install --cask fxph35/taplet/taplet
 ```
+
+安装时会自动清除 macOS 隔离标记，无需手动解除限制。后续升级执行 `brew upgrade --cask taplet` 即可。
 
 ### 手动下载
 
-在 [Releases](https://github.com/fxph35/Taplet/releases) 页面下载最新的 `.dmg` 安装包，打开后将 **Taplet.app** 拖入「应用程序」文件夹即可。
+在 [Releases](https://github.com/fxph35/Taplet/releases) 页面下载最新的 `.dmg` 安装包，打开后将 **Taplet.app** 拖入「应用程序」文件夹即可。由于浏览器下载的预编译包采用本地 ad-hoc 签名（未经 Apple Developer ID 公证），首次打开若提示「已损坏」或「无法验证开发者」，可在终端执行：
 
-> **提示：** 预编译安装包采用本地 ad-hoc 签名（未经 Apple Developer ID 公证），首次打开若提示「已损坏」或「无法验证开发者」，可在终端执行：
->
-> ```sh
-> xattr -cr /Applications/Taplet.app
-> ```
+```sh
+xattr -cr /Applications/Taplet.app
+```
 
 ## 从源码运行
 
