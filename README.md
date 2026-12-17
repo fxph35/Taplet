@@ -34,6 +34,14 @@ Control uses one binding. With Command, Option, and Shift set to **Separate**, y
 
 Requires macOS 13 or later (Universal: Apple Silicon & Intel).
 
+### Homebrew (Recommended)
+
+```sh
+brew install --cask fxph35/tap/taplet
+```
+
+### Direct Download
+
 Download the latest `.dmg` from [Releases](https://github.com/fxph35/Taplet/releases), open it, and drag **Taplet.app** into **Applications**. Because prebuilt releases are ad-hoc signed rather than notarized with an Apple Developer ID, run this command if macOS warns that Taplet is damaged or unverified:
 
 ```sh

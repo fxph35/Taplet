@@ -34,6 +34,14 @@ Control 只设一个动作。Command、Option 和 Shift 都分开设置时，最
 
 需要 macOS 13 及以上版本（Apple Silicon 与 Intel 通用）。
 
+### 使用 Homebrew（推荐）
+
+```sh
+brew install --cask fxph35/tap/taplet
+```
+
+### 手动下载
+
 在 [Releases](https://github.com/fxph35/Taplet/releases) 页面下载最新的 `.dmg` 安装包，打开后将 **Taplet.app** 拖入「应用程序」文件夹即可。由于预编译安装包采用本地 ad-hoc 签名（未经 Apple Developer ID 公证），首次打开若提示「已损坏」或「无法验证开发者」，可在终端执行：
 
 ```sh
