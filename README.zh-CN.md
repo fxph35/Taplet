@@ -37,7 +37,7 @@ Control 只设一个动作。Command、Option 和 Shift 都分开设置时，最
 ### 使用 Homebrew（推荐）
 
 ```sh
-brew install --cask fxph35/tap/taplet
+brew install --cask --no-quarantine fxph35/tap/taplet
 ```
 
 ### 手动下载

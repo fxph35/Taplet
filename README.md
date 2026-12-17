@@ -37,7 +37,7 @@ Requires macOS 13 or later (Universal: Apple Silicon & Intel).
 ### Homebrew (Recommended)
 
 ```sh
-brew install --cask fxph35/tap/taplet
+brew install --cask --no-quarantine fxph35/tap/taplet
 ```
 
 ### Direct Download
