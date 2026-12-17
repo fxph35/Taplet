@@ -1,5 +1,6 @@
 # Taplet
 
+[![Release](https://img.shields.io/github/v/release/fxph35/Taplet)](https://github.com/fxph35/Taplet/releases/latest)
 [![CI](https://github.com/fxph35/Taplet/actions/workflows/ci.yml/badge.svg)](https://github.com/fxph35/Taplet/actions/workflows/ci.yml)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple&logoColor=white)
 ![Universal](https://img.shields.io/badge/Arch-Apple%20Silicon%20%26%20Intel-orange)
