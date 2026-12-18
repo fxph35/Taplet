@@ -1,6 +1,6 @@
 cask "taplet" do
-  version "1.0.0"
-  sha256 "21902d5ebf6822487d3d830d9461a455304814b9bc67d5d43d270605a20884a8"
+  version "1.0.1"
+  sha256 "0aa6e17441bd30681d852bb3821d83ba7c2798363fd2909a287e54b744495e91"
 
   url "https://github.com/fxph35/Taplet/releases/download/v#{version}/Taplet-#{version}.dmg"
   name "Taplet"
