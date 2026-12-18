@@ -12,7 +12,9 @@
 
 "guide.close" = "Close";
 "guide.drag" = "Drag up";
-"guide.instructions" = "If Taplet is already on but unavailable, remove its old entry first. Drag the app below into the list and turn it on.";
+"guide.drop" = "Drop into the list above";
+"guide.instructions" = "Drag Taplet below into the Accessibility list above and turn it on.";
+"guide.reveal" = "Reveal in Finder";
 
 "language.name" = "English";
 
@@ -21,7 +23,9 @@
 "permission.granted" = "Granted";
 "permission.guide" = "Open System Settings";
 "permission.missing" = "Accessibility access needed";
-"permission.recovery" = "This version lacks Accessibility access. If Taplet is already on, remove its old entry and add this copy again.";
+"permission.ready" = "Accessibility granted — double-taps are ready";
+"permission.recovery" = "Opening System Settings clears stale entries automatically. If Taplet is already on but unavailable, relaunch Taplet.";
+"permission.relaunch" = "Relaunch";
 "permission.retry" = "Check again";
 "permission.title" = "Accessibility";
 

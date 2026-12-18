@@ -23,6 +23,7 @@ final class Controller: ObservableObject {
     @Published var login = false
     @Published private var loginStatus = SMAppService.mainApp.status
     @Published var trusted = false
+    @Published var justGranted = false
     @Published private(set) var listening = false
     var statusText: String {
         lang.text(prefs.enabled ? "status.enabled" : "status.disabled")
@@ -40,11 +41,16 @@ final class Controller: ObservableObject {
     }
     var close: () -> Void = {}
     var onChoosing: (Bool) -> Void = { _ in }
+    var onAccessGranted: () -> Void = {}
     var choosing = false
     var detector = TapDetector()
     private var tap: CFMachPort?
     private var recordTap: CFMachPort?
     private var global: Any?
+    private var axObserver: NSObjectProtocol?
+    private var axWork: DispatchWorkItem?
+    private var grantClearWork: DispatchWorkItem?
+    private var initialized = false
     private var canListen = false
     private var tapIsActive: Bool {
         guard let tap else { return false }
@@ -71,6 +77,25 @@ final class Controller: ObservableObject {
         if !UserDefaults.standard.bool(forKey:"loginInitialized") {
             if SMAppService.mainApp.status == .notRegistered { setLogin(true) }
             UserDefaults.standard.set(true,forKey:"loginInitialized")
+        }
+        guide.onGranted = { [weak self] in self?.refresh() }
+        guide.onDropped = { [weak self] in
+            for delay in [0.2, 0.6, 1.2] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                    self?.refresh()
+                }
+            }
+        }
+        axObserver = DistributedNotificationCenter.default().addObserver(
+            forName: NSNotification.Name("com.apple.accessibility.api"),
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            self.axWork?.cancel()
+            let work = DispatchWorkItem { [weak self] in self?.refresh() }
+            self.axWork = work
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
         }
         refresh()
         local = NSEvent.addLocalMonitorForEvents(matching:eventMask) { [weak self] e in
@@ -141,6 +166,9 @@ final class Controller: ObservableObject {
         login = loginStatus == .enabled
     }
     func refresh() {
+        let wasInitialized = initialized
+        let wasTrusted = trusted
+        initialized = true
         loginStatus = SMAppService.mainApp.status
         if login == false && loginStatus == .enabled { loginError = "" }
         login = loginStatus == .enabled
@@ -166,6 +194,35 @@ final class Controller: ObservableObject {
             }
         }
         listening = tapIsActive || global != nil
+        if wasInitialized && !wasTrusted && trusted {
+            markAccessGranted()
+        }
+    }
+
+    func markAccessGranted() {
+        grantClearWork?.cancel()
+        justGranted = true
+        let clear = DispatchWorkItem { [weak self] in self?.justGranted = false }
+        grantClearWork = clear
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4.5, execute: clear)
+        onAccessGranted()
+    }
+
+    func relaunch() {
+        guide.stop()
+        close()
+        let pid = ProcessInfo.processInfo.processIdentifier
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/bin/sh")
+        proc.arguments = [
+            "-c",
+            "i=0; while kill -0 \"$2\" 2>/dev/null && [ $i -lt 100 ]; do sleep 0.05; i=$((i+1)); done; open -a \"$1\" --args --reopened",
+            "--",
+            Bundle.main.bundlePath,
+            "\(pid)"
+        ]
+        try? proc.run()
+        NSApp.terminate(nil)
     }
 
     // One passive session tap covers both Taplet and other apps, including menu tracking.
@@ -219,6 +276,9 @@ final class Controller: ObservableObject {
         stopRecordingTap()
         if let global { NSEvent.removeMonitor(global) }
         if let local { NSEvent.removeMonitor(local) }
+        if let axObserver { DistributedNotificationCenter.default().removeObserver(axObserver) }
+        axWork?.cancel()
+        grantClearWork?.cancel()
     }
     func requestAccess() {
         refresh()

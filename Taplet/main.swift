@@ -87,6 +87,13 @@ final class Delegate: NSObject,NSApplicationDelegate,NSPopoverDelegate,NSWindowD
                 }
             }
         }
+        controller.onAccessGranted = { [weak self] in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                if self.controller.hideIcon { self.showSettings() }
+                else if !self.pop.isShown { self.toggle() }
+            }
+        }
         controller.visibilityChanged = { [weak self] in
             DispatchQueue.main.async {
                 guard let self else { return }
@@ -110,7 +117,7 @@ final class Delegate: NSObject,NSApplicationDelegate,NSPopoverDelegate,NSWindowD
         if !loginLaunch {
             if (first || CommandLine.arguments.contains("--guide")) && !controller.trusted && !controller.listening { controller.requestAccess() }
             else if controller.hideIcon || CommandLine.arguments.contains("--settings") { showSettings() }
-            else if first { toggle() }
+            else if first || CommandLine.arguments.contains("--reopened") { toggle() }
         }
         check = Timer.scheduledTimer(withTimeInterval:2,repeats:true){ [weak self] _ in
             guard let c = self?.controller, c.needsRefresh else { return }

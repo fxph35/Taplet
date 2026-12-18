@@ -221,8 +221,12 @@ struct Panel: View {
                     Text(lang.text("permission.recovery")).font(.caption).foregroundStyle(quiet)
                         .padding(.leading,30).frame(maxWidth:.infinity,alignment:.leading).fixedSize(horizontal:false,vertical:true)
                 }
-                if c.prefs.enabled && !c.listening {
-                    Button(lang.text("permission.retry")) { c.refresh() }
+                if !c.trusted || (c.prefs.enabled && !c.listening) {
+                    HStack(spacing:8) {
+                        Button(lang.text("permission.retry")) { c.refresh() }
+                        Button(lang.text("permission.relaunch")) { c.relaunch() }
+                        Spacer()
+                    }.padding(.leading,30).padding(.top,4).padding(.bottom,2)
                 }
             }.toggleStyle(.switch).controlSize(.small).padding(.horizontal,14).padding(.vertical,7)
                 .background(box(14).fill(field)).overlay(box(14).strokeBorder(line,lineWidth:0.8))
@@ -245,6 +249,13 @@ struct Panel: View {
                     setting("hand.raised",lang.text("permission.missing")) {
                         Button(lang.text("permission.guide")) { c.requestAccess() }
                     }
+                } else if c.justGranted {
+                    HStack(spacing:8) {
+                        Image(systemName:"checkmark.circle.fill").foregroundStyle(.green)
+                        Text(lang.text("permission.ready")).font(.system(size:12.5,weight:.medium)).foregroundStyle(.green)
+                        Spacer()
+                    }.padding(.horizontal,12).padding(.vertical,8)
+                        .background(box(10).fill(Color.green.opacity(0.10)))
                 }
             }
         }.padding(20).frame(width:454).fixedSize(horizontal:false,vertical:true)

@@ -11,8 +11,10 @@
 "binding.shared" = "左右共用";
 
 "guide.close" = "关闭";
-"guide.drag" = "向上拖动";
-"guide.instructions" = "如果 Taplet 已开启但未生效，请先移除旧条目，再将下方应用拖入列表并开启。";
+"guide.drag" = "按住拖入上方";
+"guide.drop" = "拖到上方权限列表中松手";
+"guide.instructions" = "将下方 Taplet 拖入上方「辅助功能」列表并开启。";
+"guide.reveal" = "在访达中显示";
 
 "language.name" = "简体中文";
 
@@ -21,7 +23,9 @@
 "permission.granted" = "已授权";
 "permission.guide" = "打开系统设置";
 "permission.missing" = "尚未授予辅助功能权限";
-"permission.recovery" = "当前版本未获得辅助功能访问权限。如果开关已打开，请移除旧的 Taplet 条目，再添加当前应用。";
+"permission.ready" = "辅助功能权限已生效，现在可以双击使用了";
+"permission.recovery" = "点击「打开系统设置」会自动清理失效的旧条目；若开关已开启仍未生效，可尝试重启 Taplet。";
+"permission.relaunch" = "重启 Taplet";
 "permission.retry" = "重新检测";
 "permission.title" = "辅助功能";
 

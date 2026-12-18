@@ -87,3 +87,10 @@ clock += 2000
 controller.prefs.milliseconds = .nan
 precondition(doubleTap(clock,gap:100) == nil)
 print("PASS: double-tap interval 200-600ms steps, hold limits, live reset and invalid value safety")
+
+var reopenedOnGrant = false
+controller.onAccessGranted = { reopenedOnGrant = true }
+precondition(!controller.justGranted)
+controller.markAccessGranted()
+precondition(controller.justGranted && reopenedOnGrant)
+print("PASS: permission grant triggers confirmation banner and reopens panel")

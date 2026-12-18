@@ -11,8 +11,10 @@
 "binding.shared" = "左右共用";
 
 "guide.close" = "關閉";
-"guide.drag" = "向上拖曳";
-"guide.instructions" = "若已開啟 Taplet 卻未生效，請先移除舊項目，再將下方 App 拖入列表並開啟。";
+"guide.drag" = "按住拖入上方";
+"guide.drop" = "拖到上方權限列表中放開";
+"guide.instructions" = "將下方 Taplet 拖入上方「輔助使用」列表並開啟。";
+"guide.reveal" = "在 Finder 中顯示";
 
 "language.name" = "繁體中文";
 
@@ -21,7 +23,9 @@
 "permission.granted" = "已授權";
 "permission.guide" = "開啟系統設定";
 "permission.missing" = "尚未授予輔助使用權限";
-"permission.recovery" = "目前版本無法使用輔助使用權限。如果開關已開啟，請移除舊的 Taplet 項目，再加入目前的 App。";
+"permission.ready" = "輔助使用權限已生效，現在可以連按使用了";
+"permission.recovery" = "點擊「開啟系統設定」會自動清理失效的舊項目；若開關已開啟仍未生效，可嘗試重新啟動 Taplet。";
+"permission.relaunch" = "重新啟動 Taplet";
 "permission.retry" = "重新偵測";
 "permission.title" = "輔助使用";
 
